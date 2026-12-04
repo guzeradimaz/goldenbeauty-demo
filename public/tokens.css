@@ -1,0 +1,35 @@
+/* Shared design tokens for the Golden Beauty proposal, site, bot and Direct emulators: champagne paper + espresso ink, one antique-gold accent. */
+@import url("https://fonts.googleapis.com/css2?family=Forum&family=Commissioner:wght@400;500;600;700&display=swap");
+
+:root{
+  --bg:#F7F2E8;          /* page: champagne paper */
+  --surface:#FFFDF8;     /* cards */
+  --surface2:#EFE6D4;    /* raised / inputs */
+  --line:#E2D6BF;        /* hairlines */
+  --text:#1B1712;        /* espresso ink */
+  --text2:#4A4136;
+  --muted:#857A69;
+  --accent:#B8892E;      /* the single accent: antique gold */
+  --accent-ink:#1B1712;  /* text on gold: ink, not white */
+  --accent-2:#9C7224;    /* accent hover / gold text on light */
+  --gold-soft:#F1E3C2;   /* pale gold fill */
+  --ink:#1B1712;         /* dark blocks */
+  --ok:#5B8A5E;
+  --danger:#B94A48;
+  --r:14px;
+  --pad:16px;            /* side gutter on phones */
+  --btn-h:52px;          /* fixed button height */
+  --font-head:"Forum",Georgia,serif;
+  --font:"Commissioner",system-ui,sans-serif;
+}
+
+/* Forum has one weight: never fake-bold it. */
+h1,h2,h3,[class*="head"]{font-synthesis:none}
+
+/* Buttons: fixed height, full width by default, no glow shadows. */
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;height:var(--btn-h);
+  border:0;border-radius:12px;background:var(--accent);color:var(--accent-ink);
+  font:600 15px/1 var(--font);letter-spacing:.01em;text-decoration:none;cursor:pointer}
+.btn.ghost{background:transparent;color:var(--text);border:1px solid var(--line)}
+.btn.dark{background:var(--ink);color:#F3E7CC}
+.btn:disabled{background:#E3DACA;color:#857A69;cursor:default}

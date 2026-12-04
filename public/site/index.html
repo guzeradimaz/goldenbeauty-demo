@@ -1,0 +1,309 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>Golden Beauty · брови, ресницы, ногти · Минск (демо)</title>
+<meta name="description" content="Демо-концепт сайта салона Golden Beauty: подбор эффекта ресниц за 30 секунд, цены, запись в DIKIDI. Минск, ул. Скрипникова 21.">
+<link rel="stylesheet" href="../tokens.css">
+<script>
+  /* В проде: поменять ссылки здесь, убрать плашку «Демо-версия», demo-bar и noindex. */
+  const BOOKING_URL = "https://dikidi.net/973482";
+  const WA_URL = "https://wa.me/375336191495";
+  const BOT_URL = "../bot/";   // в проде: "https://t.me/<имя_бота>"
+</script>
+<style>
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:64px}
+body{margin:0;background:var(--bg);color:var(--text);font:400 16px/1.5 var(--font);-webkit-font-smoothing:antialiased;padding-bottom:72px}
+a{color:inherit}
+img{display:block;max-width:100%}
+.wrap{max-width:1080px;margin:0 auto;padding:0 var(--pad)}
+h1,h2,h3{font-family:var(--font-head);font-weight:400;margin:0;letter-spacing:.01em}
+h2{font-size:30px;line-height:1.15}
+.sub{color:var(--text2);margin:6px 0 18px}
+section{padding:44px 0 8px}
+.kicker{font:600 11px/1 var(--font);letter-spacing:.16em;text-transform:uppercase;color:var(--accent-2);margin-bottom:10px}
+
+/* header */
+header{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;gap:12px;height:56px}
+.logo{display:flex;align-items:center;gap:8px;text-decoration:none;margin-right:auto}
+.logo b{font:400 20px/1 var(--font-head);letter-spacing:.12em;white-space:nowrap}
+.logo b i{font-style:normal;color:var(--accent-2)}
+.demo-badge{white-space:nowrap;font:700 10px/1 var(--font);padding:4px 7px;border-radius:6px;background:var(--gold-soft);color:var(--accent-2);letter-spacing:.04em;text-transform:uppercase}
+nav a{font-size:14px;color:var(--text2);text-decoration:none;margin-left:18px}
+header .btn{width:auto;height:40px;padding:0 16px;font-size:14px}
+@media (max-width:760px){nav{display:none}.logo b{font-size:16px;letter-spacing:.08em}header .btn{padding:0 12px}}
+
+/* hero */
+.hero{padding:22px 0 0}
+.hero .wrap{display:grid;grid-template-columns:1.05fr 1fr;gap:28px;align-items:center}
+.hero h1{font-size:46px;line-height:1.05}
+.hero h1 em{font-style:normal;color:var(--accent-2)}
+.hero p{color:var(--text2);margin:12px 0 18px;font-size:17px}
+.hero .cta{display:grid;grid-template-columns:1fr 1fr;gap:8px;max-width:420px}
+.hero .meta{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:14px;font-size:14px;color:var(--text2)}
+.hero .meta b{color:var(--text)}
+.hero .ph{position:relative;border-radius:20px;overflow:hidden;aspect-ratio:4/3;background:var(--surface2)}
+.hero .ph img{width:100%;height:100%;object-fit:cover}
+.hero .ph span{position:absolute;left:10px;bottom:10px;font:600 11px/1 var(--font);padding:5px 8px;border-radius:7px;background:rgba(27,23,18,.7);color:#F3E7CC}
+@media (max-width:760px){
+  .hero .wrap{grid-template-columns:1fr;gap:18px}
+  .hero h1{font-size:36px}
+  .hero .ph{order:-1;aspect-ratio:16/9}
+}
+
+/* directions */
+.dirs{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.dir{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);overflow:hidden}
+.dir img{width:100%;aspect-ratio:16/10;object-fit:cover}
+.dir div{padding:12px 14px 14px}
+.dir h3{font-size:22px}
+.dir p{margin:4px 0 0;color:var(--text2);font-size:14.5px}
+@media (max-width:760px){.dirs{grid-template-columns:1fr}.dir{display:grid;grid-template-columns:120px 1fr}.dir img{height:100%;aspect-ratio:auto}}
+
+/* quiz */
+.pick{background:var(--ink);color:#F3E7CC;border-radius:22px;padding:22px 18px;margin-top:6px}
+.pick h2{color:#F7EBCF}
+.pick .sub{color:#CDBF9E}
+.pick .kicker{color:#D9AE52}
+.qgrid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.qstep h3{font:600 14px/1.2 var(--font);color:#D9AE52;letter-spacing:.04em;margin:0 0 8px}
+.opts{display:flex;flex-wrap:wrap;gap:6px}
+.opts button{height:42px;padding:0 14px;border-radius:12px;border:1px solid #4A3F2C;background:transparent;color:#F3E7CC;font:600 14px/1 var(--font);cursor:pointer}
+.opts button.on{background:#D9AE52;border-color:#D9AE52;color:#1B1408}
+.selfie{display:flex;gap:10px;align-items:center;margin-top:12px;padding:8px;border:1px dashed #5A4D33;border-radius:14px;cursor:pointer;background:transparent;color:inherit;width:100%;text-align:left;font:inherit}
+.selfie img{width:54px;height:54px;border-radius:10px;object-fit:cover}
+.selfie b{display:block;font-size:14px}
+.selfie small{color:#B8AB8D;font-size:12.5px}
+.selfie.on{border-style:solid;border-color:#D9AE52}
+.res{margin-top:16px;background:#262017;border-radius:16px;padding:14px}
+.res .empty{color:#B8AB8D;font-size:14.5px}
+.res .main{font:400 26px/1.15 var(--font-head);color:#F7EBCF}
+.res .price{font:700 20px/1.2 var(--font);color:#D9AE52;margin:6px 0 2px}
+.res .alt{font-size:14px;color:#CDBF9E}
+.fxs{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:12px 0}
+.fxc{background:#1B1712;border-radius:12px;padding:8px;font-size:13px}
+.fxc.main{box-shadow:inset 0 0 0 1px #D9AE52}
+.fxi{position:relative;color:#D9AE52;aspect-ratio:16/9;display:grid;place-items:center}
+.fxi svg{width:80%}
+.fxi span{position:absolute;left:2px;bottom:0;font:600 10px/1 var(--font);color:#8F8368}
+.fxc b{display:block;color:#F3E7CC}
+.fxc small{color:#B8AB8D}
+.res .note{font-size:12.5px;color:#8F8368;margin-top:8px}
+.res .btns{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
+.res .btn.ghost{color:#F3E7CC;border-color:#4A3F2C}
+.brow-res{margin-top:10px;font-size:15px;color:#F3E7CC;min-height:22px}
+.brow-res b{color:#D9AE52}
+@media (max-width:760px){.qgrid{grid-template-columns:1fr}}
+
+/* prices */
+.cats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.cat{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:14px 16px}
+.cat h3{font-size:22px;margin-bottom:6px}
+.cat ul{list-style:none;margin:0;padding:0}
+.cat li{display:flex;justify-content:space-between;gap:10px;padding:8px 0;border-top:1px solid var(--line);font-size:14.5px}
+.cat li:first-child{border-top:0}
+.cat li small{display:block;color:var(--muted);font-size:12.5px}
+.cat li b{white-space:nowrap;font-weight:600}
+.note{font-size:13px;color:var(--muted);margin-top:10px}
+@media (max-width:860px){.cats{grid-template-columns:1fr}}
+
+/* works */
+.works{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.work{position:relative;border-radius:14px;overflow:hidden;aspect-ratio:1;background:var(--surface2)}
+.work img{width:100%;height:100%;object-fit:cover}
+.work span{position:absolute;left:8px;bottom:8px;font:600 11px/1 var(--font);padding:5px 7px;border-radius:7px;background:rgba(27,23,18,.72);color:#F3E7CC}
+.work.ph{display:grid;place-items:center;text-align:center;color:var(--muted);font-size:13px;border:1px dashed var(--line);background:var(--surface)}
+@media (max-width:760px){.works{grid-template-columns:1fr 1fr}}
+
+/* contacts */
+.contact{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:16px}
+.card h3{font-size:22px;margin-bottom:6px}
+.card p{margin:0 0 12px;color:var(--text2)}
+.card .row{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+@media (max-width:760px){.contact{grid-template-columns:1fr}}
+
+footer{margin-top:40px;border-top:1px solid var(--line);padding:18px 0;font-size:13px;color:var(--muted)}
+footer p{margin:4px 0}
+.demo-bar{position:fixed;left:0;right:0;bottom:0;z-index:20;background:var(--ink);color:#F3E7CC}
+.demo-bar .in{max-width:1080px;margin:0 auto;padding:10px var(--pad);display:flex;align-items:center;gap:12px}
+.demo-bar p{margin:0;font-size:13.5px;flex:1}
+.demo-bar .btn{width:auto;height:40px;padding:0 14px;font-size:13.5px}
+</style>
+</head>
+<body id="top">
+
+<header>
+  <div class="wrap">
+    <a class="logo" href="#top"><b>GOLDEN <i>BEAUTY</i></b><span class="demo-badge">Демо-версия</span></a>
+    <nav><a href="#pick">Подбор образа</a><a href="#price">Цены</a><a href="#works">Работы</a><a href="#contacts">Контакты</a></nav>
+    <a class="btn" data-book href="#">Записаться</a>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="wrap">
+      <div>
+        <div class="kicker">Брови · ресницы · ногти · Минск</div>
+        <h1>Ресницы, которые <em>подходят</em> именно вам</h1>
+        <p>Подберём эффект за 30 секунд - ещё до визита.</p>
+        <div class="cta">
+          <a class="btn" href="#pick">Подобрать образ</a>
+          <a class="btn ghost" data-book href="#">Записаться</a>
+        </div>
+        <div class="meta"><span><b>69 отзывов</b> на Яндекс.Картах</span><span>ул. Скрипникова 21</span></div>
+      </div>
+      <div class="ph"><img src="../img/lash-macro.jpg" alt="Наращивание ресниц, крупный план"><span>фото - из Instagram салона</span></div>
+    </div>
+  </section>
+
+  <section id="dirs">
+    <div class="wrap">
+      <h2>Направления</h2>
+      <p class="sub">Всё для взгляда и рук в одном месте.</p>
+      <div class="dirs">
+        <div class="dir"><img src="../img/lash-prep.jpg" alt=""><div><h3>Ресницы</h3><p>Наращивание от классики до 4-6D, ламинирование.</p></div></div>
+        <div class="dir"><img src="../img/brows-lami.jpg" alt=""><div><h3>Брови</h3><p>Коррекция, окрашивание, ламинирование.</p></div></div>
+        <div class="dir"><img src="../img/red-almond.jpg" alt=""><div><h3>Ногти</h3><p>Маникюр, педикюр, покрытие и наращивание.</p></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="pick">
+    <div class="wrap">
+      <div class="pick">
+        <div class="kicker">Подбор образа</div>
+        <h2>Какой эффект вам подойдёт?</h2>
+        <p class="sub">2 вопроса - эффект, объём, цена и время.</p>
+        <div class="qgrid">
+          <div>
+            <div class="qstep"><h3>1. Форма глаз</h3><div class="opts" id="qEye"></div></div>
+            <button class="selfie" id="qSelfie" type="button"><img src="../img/selfie.jpg" alt=""><span><b>Пример: селфи</b><small>В боте форму глаз определит ИИ по фото</small></span></button>
+            <div class="qstep" style="margin-top:16px"><h3>2. Какой результат</h3><div class="opts" id="qRes"></div></div>
+          </div>
+          <div>
+            <div class="res" id="qOut"><div class="empty">Выберите форму глаз и результат - здесь появится рекомендация.</div></div>
+            <div class="qstep" style="margin-top:16px"><h3>Брови</h3><div class="opts" id="qBrow"></div><div class="brow-res" id="qBrowOut"></div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="price">
+    <div class="wrap">
+      <h2>Цены</h2>
+      <p class="sub">Примерные, точную стоимость назовёт мастер.</p>
+    <!-- PRICES:BEGIN (генерируется из bot/config.json: python -m goldenbeauty_bot.sync_public) -->
+    <div class="cats">
+      <div class="cat"><h3>Ресницы</h3><ul>
+        <li><span>Наращивание, классика<small>~1 ч 45 мин</small></span><b>55 BYN</b></li>
+        <li><span>Наращивание 2D<small>~2 ч</small></span><b>65 BYN</b></li>
+        <li><span>Наращивание 3D<small>~2 ч 30 мин</small></span><b>75 BYN</b></li>
+        <li><span>Голливуд 4-6D<small>~2 ч 45 мин</small></span><b>90 BYN</b></li>
+        <li><span>Коррекция ресниц (до 3 недель)<small>~1 ч 30 мин</small></span><b>45 BYN</b></li>
+        <li><span>Снятие<small>~20 мин</small></span><b>10 BYN</b></li>
+        <li><span>Ламинирование ресниц<small>~1 ч</small></span><b>50 BYN</b></li>
+      </ul></div>
+      <div class="cat"><h3>Брови</h3><ul>
+        <li><span>Коррекция формы<small>~30 мин</small></span><b>20 BYN</b></li>
+        <li><span>Окрашивание + коррекция<small>~45 мин</small></span><b>35 BYN</b></li>
+        <li><span>Ламинирование + окрашивание + коррекция<small>~1 ч 15 мин</small></span><b>60 BYN</b></li>
+      </ul></div>
+      <div class="cat"><h3>Ногти</h3><ul>
+        <li><span>Маникюр без покрытия<small>~45 мин</small></span><b>25 BYN</b></li>
+        <li><span>Маникюр + гель-лак<small>~1 ч 30 мин</small></span><b>45 BYN</b></li>
+        <li><span>Наращивание ногтей<small>~2 ч 30 мин</small></span><b>80 BYN</b></li>
+        <li><span>Педикюр + гель-лак<small>~1 ч 30 мин</small></span><b>55 BYN</b></li>
+      </ul></div>
+    </div>
+    <p class="note">Цены примерные (демо). Точную стоимость назовёт мастер.</p>
+    <!-- PRICES:END -->
+    </div>
+  </section>
+
+  <section id="works">
+    <div class="wrap">
+      <h2>Работы</h2>
+      <p class="sub">Сюда - работы мастеров из Instagram.</p>
+      <div class="works">
+        <div class="work"><img src="../img/lash-tweezers.jpg" alt=""><span>из Instagram</span></div>
+        <div class="work"><img src="../img/brows-lami.jpg" alt="" style="object-position:50% 20%"><span>из Instagram</span></div>
+        <div class="work"><img src="../img/french-classic.jpg" alt=""><span>из Instagram</span></div>
+        <div class="work"><img src="../img/lash-makeup.jpg" alt=""><span>из Instagram</span></div>
+        <div class="work"><img src="../img/crystal-lilac.jpg" alt=""><span>из Instagram</span></div>
+        <div class="work ph"><span style="position:static;background:none;color:inherit">+ работы<br>@golden.beauty.minsk</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="contacts">
+    <div class="wrap">
+      <h2>Контакты</h2>
+      <p class="sub">Минск, ул. Скрипникова 21.</p>
+      <div class="contact">
+        <div class="card"><h3>Записаться</h3><p>Онлайн в DIKIDI или в WhatsApp / Viber: +375 33 619-14-95.</p>
+          <div class="row"><a class="btn" data-book href="#">DIKIDI</a><a class="btn ghost" data-wa href="#">WhatsApp</a></div></div>
+        <div class="card"><h3>Как найти</h3><p>ул. Скрипникова 21, Минск.</p>
+          <div class="row"><a class="btn ghost" target="_blank" rel="noopener" href="https://yandex.by/maps/?text=Golden%20Beauty%20%D0%9C%D0%B8%D0%BD%D1%81%D0%BA%20%D0%A1%D0%BA%D1%80%D0%B8%D0%BF%D0%BD%D0%B8%D0%BA%D0%BE%D0%B2%D0%B0%2021">Яндекс.Карты</a><a class="btn ghost" target="_blank" rel="noopener" href="https://www.instagram.com/golden.beauty.minsk/">Instagram</a></div></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p>Демо-концепт, не официальный сайт салона Golden Beauty. Цены примерные, фото - стоковые с <a href="../img/CREDITS.txt">Wikimedia Commons</a>.</p>
+    <p>Дмитрий Гузерчук · <a href="https://guzerchuk.site">guzerchuk.site</a></p>
+  </div>
+</footer>
+<div class="demo-bar"><div class="in"><p><b>Демо-версия</b> · не официальный сайт Golden Beauty</p><a class="btn" href="../">К предложению</a></div></div>
+
+<script src="../data/data.js"></script>
+<script src="../shared/engine.js"></script>
+<script src="../shared/texts.js"></script>
+<script>
+(function(){
+'use strict';
+document.querySelectorAll('[data-book]').forEach(a => { a.href = BOOKING_URL; a.target = '_blank'; a.rel = 'noopener'; });
+document.querySelectorAll('[data-wa]').forEach(a => { a.href = WA_URL; a.target = '_blank'; a.rel = 'noopener'; });
+const D = window.GOLDEN, CF = D.config, E = window.GoldenEngine, X = window.GoldenTexts, esc = X.esc;
+const $ = s => document.querySelector(s);
+const st = {eye:null, res:null};
+function opts(box, list, key, onPick){
+  list.forEach(o => {
+    const b = document.createElement('button'); b.type = 'button'; b.textContent = o.name; b.dataset.id = o.id;
+    b.onclick = () => { onPick(o.id); };
+    box.appendChild(b);
+  });
+}
+function mark(box, id){ box.querySelectorAll('button').forEach(b => b.classList.toggle('on', b.dataset.id === id)); }
+function render(){
+  mark($('#qEye'), st.eye); mark($('#qRes'), st.res);
+  $('#qSelfie').classList.toggle('on', st.selfie === true);
+  if (!st.eye || !st.res){ $('#qOut').innerHTML = '<div class="empty">' + (st.eye ? 'Теперь выберите результат.' : 'Выберите форму глаз и результат - здесь появится рекомендация.') + '</div>'; return; }
+  const r = E.recommend(D, st.eye, st.res), m = r.effects[0], a = r.effects[1];
+  $('#qOut').innerHTML = '<div class="main">' + esc(m.name) + ' эффект ' + esc(X.volName(r.volume)) + '</div>' +
+    '<div class="price">≈ ' + m.price + ' BYN · ~' + X.dur(m.minutes) + '</div>' +
+    '<div class="alt">' + esc(m.about) + '. Ещё вариант: ' + esc(a.name.toLowerCase()) + ', ≈ ' + a.price + ' BYN.</div>' +
+    '<div class="fxs">' + r.effects.map((e, i) => '<div class="fxc' + (i ? '' : ' main') + '"><div class="fxi">' + X.effectSvg(e.id) + '<span>фото - из Instagram</span></div><b>' + esc(e.name) + '</b><small>схема эффекта</small></div>').join('') + '</div>' +
+    '<div class="btns"><a class="btn" target="_blank" rel="noopener" href="' + BOOKING_URL + '">Записаться</a><a class="btn ghost" href="' + BOT_URL + '">Селфи в боте</a></div>' +
+    '<div class="note">Цена примерная, точно скажет мастер.</div>';
+}
+opts($('#qEye'), CF.lashes.eye_shapes, 'eye', id => { st.eye = id; st.selfie = false; render(); });
+opts($('#qRes'), CF.lashes.results, 'res', id => { st.res = id; render(); });
+$('#qSelfie').onclick = () => { st.eye = 'almond'; st.selfie = true; if (!st.res) st.res = 'noticeable'; render(); };
+opts($('#qBrow'), CF.brows, 'brow', id => {
+  const b = E.brow(D, id); mark($('#qBrow'), id);
+  $('#qBrowOut').innerHTML = esc(b.about) + ' - <b>≈ ' + b.price + ' BYN, ~' + X.dur(b.minutes) + '</b>';
+});
+render();
+})();
+</script>
+</body>
+</html>

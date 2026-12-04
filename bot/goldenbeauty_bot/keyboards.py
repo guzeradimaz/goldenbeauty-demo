@@ -1,0 +1,110 @@
+"""Инлайн-клавиатуры. Под каждым ответом клиенту - «Записаться» (ссылка на их DIKIDI). Своей записи у бота нет."""
+from __future__ import annotations
+
+from aiogram.types import InlineKeyboardButton as Btn
+from aiogram.types import InlineKeyboardMarkup as Kb
+
+from .config import Config
+
+BOOK = "🗓 Записаться"
+
+
+def book_btn(cfg: Config) -> Btn:
+    return Btn(text=BOOK, url=cfg.booking_url)
+
+
+def main_menu(cfg: Config) -> Kb:
+    return Kb(inline_keyboard=[
+        [Btn(text="📸 Подобрать ресницы по селфи", callback_data="ph")],
+        [Btn(text="📝 Подбор без фото", callback_data="l"), Btn(text="〰️ Брови", callback_data="b")],
+        [Btn(text="💰 Цены", callback_data="pr"), Btn(text="📍 Адрес", callback_data="f:address")],
+        [Btn(text="⏳ Когда коррекция", callback_data="f:correction"), Btn(text="💬 Мастеру", callback_data="ho")],
+        [book_btn(cfg)],
+    ])
+
+
+def answer_kb(cfg: Config, *, master: bool = False) -> Kb:
+    rows = [[book_btn(cfg)]]
+    second = [Btn(text="← Меню", callback_data="m")]
+    if master:
+        second.append(Btn(text="💬 Мастеру", callback_data="ho"))
+    rows.append(second)
+    return Kb(inline_keyboard=rows)
+
+
+def address_kb(cfg: Config) -> Kb:
+    return Kb(inline_keyboard=[
+        [Btn(text="🗺 Яндекс.Карты", url=cfg.business["maps"]["yandex"])],
+        [book_btn(cfg)],
+        [Btn(text="← Меню", callback_data="m")],
+    ])
+
+
+def eye_kb(cfg: Config, prefix: str = "l") -> Kb:
+    shapes = cfg.lashes["eye_shapes"]
+    rows = [[Btn(text=a["name"], callback_data=f"{prefix}:{a['id']}") for a in shapes[i:i + 2]]
+            for i in range(0, len(shapes), 2)]
+    rows.append([Btn(text="← Меню", callback_data="m")])
+    return Kb(inline_keyboard=rows)
+
+
+def result_kb(cfg: Config, eye_shape: str, prefix: str = "l") -> Kb:
+    rows = [[Btn(text=r["name"], callback_data=f"{prefix}:{eye_shape}:{r['id']}") for r in cfg.lashes["results"]]]
+    rows.append([Btn(text="← Меню", callback_data="m")])
+    return Kb(inline_keyboard=rows)
+
+
+def recommendation_kb(cfg: Config, eye_shape: str) -> Kb:
+    return Kb(inline_keyboard=[
+        [book_btn(cfg)],
+        [Btn(text="📷 Примеры работ", url=cfg.business["instagram_url"])],
+        [Btn(text="↺ Другой результат", callback_data=f"l:{eye_shape}"), Btn(text="💬 Мастеру", callback_data="hq")],
+    ])
+
+
+def brows_kb(cfg: Config) -> Kb:
+    rows = [[Btn(text=f"{b['name']}", callback_data=f"b:{b['id']}")] for b in cfg.raw["brows"]]
+    rows.append([Btn(text="← Меню", callback_data="m")])
+    return Kb(inline_keyboard=rows)
+
+
+def pick_kb(cfg: Config) -> Kb:
+    return Kb(inline_keyboard=[[Btn(text="📝 Подбор без фото", callback_data="l")], [book_btn(cfg)]])
+
+
+def unknown_kb(cfg: Config) -> Kb:
+    return Kb(inline_keyboard=[
+        [Btn(text="📸 Подбор по селфи", callback_data="ph"), Btn(text="💰 Цены", callback_data="pr")],
+        [Btn(text="💬 Передать мастеру", callback_data="hq")],
+        [book_btn(cfg)],
+    ])
+
+
+def handoff_admin_kb(uid: int, hid: int) -> Kb:
+    return Kb(inline_keyboard=[
+        [Btn(text="✍️ Ответить", callback_data=f"ar:{uid}"), Btn(text="✅ Визит проведён", callback_data=f"ad:{uid}")],
+        [Btn(text="Закрыть вопрос", callback_data=f"hc:{hid}")],
+    ])
+
+
+def client_admin_kb(uid: int) -> Kb:
+    return Kb(inline_keyboard=[
+        [Btn(text="✍️ Ответить", callback_data=f"ar:{uid}"), Btn(text="✅ Визит проведён", callback_data=f"ad:{uid}")],
+    ])
+
+
+def clients_kb(rows) -> Kb:
+    return Kb(inline_keyboard=[[Btn(text=(r["name"] or str(r["id"]))[:40], callback_data=f"cl:{r['id']}")] for r in rows])
+
+
+def visits_kb(cfg: Config, uid: int) -> Kb:
+    rows = [[Btn(text=f"{v['name']} · {v['remind_days'] // 7} нед.", callback_data=f"dv:{uid}:{v['id']}")]
+            for v in cfg.raw["visits"]]
+    rows.append([Btn(text="Отмена", callback_data="ax")])
+    return Kb(inline_keyboard=rows)
+
+
+def masters_kb(cfg: Config, uid: int, kind: str) -> Kb:
+    rows = [[Btn(text=m["name"], callback_data=f"dm:{uid}:{kind}:{m['id']}") for m in cfg.raw["masters"]]]
+    rows.append([Btn(text="Отмена", callback_data="ax")])
+    return Kb(inline_keyboard=rows)
